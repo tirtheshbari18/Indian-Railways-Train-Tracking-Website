@@ -12,7 +12,11 @@ import {
   X,
   LogOut,
   Radio,
-  Search
+  Search,
+  ArrowRightLeft,
+  Building2,
+  Route,
+  Database
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 
@@ -23,11 +27,12 @@ export const Navbar: React.FC = () => {
 
   const navLinks = [
     { name: 'Live Status', path: '/live-status', icon: Radio, highlight: true },
+    { name: 'Between Stations', path: '/trains-between-stations', icon: ArrowRightLeft },
     { name: 'Train Search', path: '/train-search', icon: Search },
-    { name: 'Route Details', path: '/train-route', icon: Compass },
-    { name: 'Station Directory', path: '/stations', icon: MapPin },
-    { name: 'Compare Trains', path: '/comparison', icon: GitCompare },
     { name: 'Railway Map', path: '/railway-map', icon: Activity },
+    { name: 'Stations', path: '/stations', icon: MapPin },
+    { name: 'Zones', path: '/railway-zones', icon: Building2 },
+    { name: 'Track Distances', path: '/railway-distances', icon: Route },
   ];
 
   const isActive = (path: string) => location.pathname === path;

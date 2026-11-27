@@ -9,13 +9,22 @@ import { Footer } from './components/common/Footer';
 // Pages
 import { HomePage } from './pages/HomePage';
 import { TrainSearchPage } from './pages/TrainSearchPage';
+import { TrainsBetweenStationsPage } from './pages/TrainsBetweenStationsPage';
 import { TrainLiveStatusPage } from './pages/TrainLiveStatusPage';
 import { TrainRoutePage } from './pages/TrainRoutePage';
+import { AllTrainsPage } from './pages/AllTrainsPage';
+import { TrainCategoriesPage } from './pages/TrainCategoriesPage';
 import { StationSearchPage } from './pages/StationSearchPage';
 import { StationDetailsPage } from './pages/StationDetailsPage';
 import { TrainTimetablePage } from './pages/TrainTimetablePage';
 import { TrainComparisonPage } from './pages/TrainComparisonPage';
 import { RailwayMapPage } from './pages/RailwayMapPage';
+import { RailwayZonesPage } from './pages/RailwayZonesPage';
+import { RailwayDivisionsPage } from './pages/RailwayDivisionsPage';
+import { RailwayDistancesPage } from './pages/RailwayDistancesPage';
+import { RailwayOperationsPage } from './pages/RailwayOperationsPage';
+import { SpecialTrainsPage } from './pages/SpecialTrainsPage';
+import { DataSourcesPage } from './pages/DataSourcesPage';
 import { LoginPage } from './pages/LoginPage';
 import { RegisterPage } from './pages/RegisterPage';
 import { UserProfilePage } from './pages/UserProfilePage';
@@ -36,43 +45,60 @@ export function App() {
                   {/* 1. Home dashboard */}
                   <Route path="/" element={<HomePage />} />
 
-                  {/* 2. Train search */}
+                  {/* 2. Trains between stations (Module 6) */}
+                  <Route path="/trains-between-stations" element={<TrainsBetweenStationsPage />} />
+
+                  {/* 3. Train search */}
                   <Route path="/train-search" element={<TrainSearchPage />} />
 
-                  {/* 3. Train live status */}
+                  {/* 4. All trains master catalog (Module 1) */}
+                  <Route path="/all-trains" element={<AllTrainsPage />} />
+
+                  {/* 5. Train categories (Module 1) */}
+                  <Route path="/train-categories" element={<TrainCategoriesPage />} />
+
+                  {/* 6. Train live status (Module 7) */}
                   <Route path="/live-status" element={<TrainLiveStatusPage />} />
                   <Route path="/live-status/:trainNumber" element={<TrainLiveStatusPage />} />
 
-                  {/* 4. Train route details */}
+                  {/* 7. Train route details & timetable (Module 2) */}
                   <Route path="/train-route" element={<TrainRoutePage />} />
                   <Route path="/trains/:trainNumber" element={<TrainRoutePage />} />
-
-                  {/* 5. Station search */}
-                  <Route path="/stations" element={<StationSearchPage />} />
-
-                  {/* 6. Station details */}
-                  <Route path="/stations/:code" element={<StationDetailsPage />} />
-
-                  {/* 7. Train timetable */}
                   <Route path="/timetable" element={<TrainTimetablePage />} />
 
-                  {/* 8. Train comparison */}
-                  <Route path="/comparison" element={<TrainComparisonPage />} />
+                  {/* 8. Station search & details (Module 3) */}
+                  <Route path="/stations" element={<StationSearchPage />} />
+                  <Route path="/stations/:code" element={<StationDetailsPage />} />
 
-                  {/* 9. Railway map */}
+                  {/* 9. Interactive Railway map (Module 4) */}
                   <Route path="/railway-map" element={<RailwayMapPage />} />
 
-                  {/* 10. Login and registration */}
+                  {/* 10. Railway zones & divisions (Module 8) */}
+                  <Route path="/railway-zones" element={<RailwayZonesPage />} />
+                  <Route path="/railway-divisions" element={<RailwayDivisionsPage />} />
+
+                  {/* 11. Station distances & chainage (Module 5) */}
+                  <Route path="/railway-distances" element={<RailwayDistancesPage />} />
+
+                  {/* 12. Railway operations & crossings (Module 9) */}
+                  <Route path="/railway-operations" element={<RailwayOperationsPage />} />
+
+                  {/* 13. Special trains (Module 1) */}
+                  <Route path="/special-trains" element={<SpecialTrainsPage />} />
+
+                  {/* 14. Data sources & registry (Module 10 & 12) */}
+                  <Route path="/data-sources" element={<DataSourcesPage />} />
+
+                  {/* 15. Train comparison */}
+                  <Route path="/comparison" element={<TrainComparisonPage />} />
+
+                  {/* 16. Authentication & User Profile */}
                   <Route path="/login" element={<LoginPage />} />
                   <Route path="/register" element={<RegisterPage />} />
-
-                  {/* 11. User profile */}
                   <Route path="/profile" element={<UserProfilePage />} />
 
-                  {/* 12. Admin dashboard */}
+                  {/* 17. Admin dashboard & system status */}
                   <Route path="/admin" element={<AdminDashboardPage />} />
-
-                  {/* 13. API and system status */}
                   <Route path="/system-status" element={<SystemStatusPage />} />
 
                   {/* Fallback */}

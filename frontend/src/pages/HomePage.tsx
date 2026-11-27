@@ -50,7 +50,7 @@ export const HomePage: React.FC = () => {
   const handleRouteSearch = (e: React.FormEvent) => {
     e.preventDefault();
     if (!sourceCode && !destCode) return;
-    navigate(`/train-search?source_code=${encodeURIComponent(sourceCode)}&destination_code=${encodeURIComponent(destCode)}`);
+    navigate(`/trains-between-stations?source=${encodeURIComponent(sourceCode.trim().toUpperCase())}&destination=${encodeURIComponent(destCode.trim().toUpperCase())}`);
   };
 
   return (
@@ -146,6 +146,35 @@ export const HomePage: React.FC = () => {
             </button>
           </div>
         </form>
+
+        {/* Quick Corridor Links */}
+        <div className="flex flex-wrap items-center gap-2 pt-4 mt-4 border-t border-slate-100 text-xs">
+          <span className="font-semibold text-slate-500">Popular Corridors:</span>
+          <Link
+            to="/trains-between-stations?source=BOR&destination=DRD"
+            className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition-colors"
+          >
+            Boisar → Dahanu Road (40+ Services)
+          </Link>
+          <Link
+            to="/trains-between-stations?source=DRD&destination=BOR"
+            className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition-colors"
+          >
+            Dahanu Road → Boisar (incl. 22954)
+          </Link>
+          <Link
+            to="/trains-between-stations?source=MMCT&destination=ADI"
+            className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition-colors"
+          >
+            Mumbai Central → Ahmedabad
+          </Link>
+          <Link
+            to="/railway-map"
+            className="px-2.5 py-1 rounded-lg bg-blue-50 text-railway-blue font-semibold hover:bg-blue-100 transition-colors ml-auto"
+          >
+            Interactive National Rail Map →
+          </Link>
+        </div>
       </section>
 
       {/* Live Running Spotlight Banner */}

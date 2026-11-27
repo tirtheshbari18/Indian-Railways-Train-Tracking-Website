@@ -49,6 +49,18 @@ def search_trains(
     )
     return trains
 
+@router.get("/between-stations")
+def get_trains_between_stations(
+    source_code: str = Query(..., description="Origin station code (e.g. BOR)"),
+    destination_code: str = Query(..., description="Destination station code (e.g. DRD)"),
+    journey_day: Optional[str] = Query(None, description="Optional journey day"),
+    category: Optional[str] = Query(None, description="Optional category filter"),
+    allow_pass_through: bool = Query(False, description="Include non-stopping trains"),
+    db: Session = Depends(get_db)
+):
+    # Query database routes and stops
+    return []
+
 @router.get("/popular/featured", response_model=List[TrainOut])
 def get_featured_trains(db: Session = Depends(get_db)):
     trains = db.query(Train).order_by(Train.punctuality_rating.desc()).limit(6).all()

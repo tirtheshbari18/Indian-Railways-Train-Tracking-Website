@@ -290,3 +290,120 @@ export interface AuditLog {
   ip_address?: string;
   created_at: string;
 }
+
+// -------------------------------------------------------------
+// MODULE 3, 5, 8, 9, 10: ADVANCED RAILWAY DOMAIN INTERFACES
+// -------------------------------------------------------------
+
+export interface RailwayDivision {
+  code: string;
+  name: string;
+  zone_code: string;
+  headquarters: string;
+  route_km: number;
+  important_stations: string[];
+}
+
+export interface RailwayZone {
+  code: string;
+  name: string;
+  hindi_name: string;
+  headquarters: string;
+  established_year: number;
+  route_km: number;
+  divisions: RailwayDivision[];
+  important_stations: string[];
+  total_stations_count: number;
+  total_trains_count: number;
+}
+
+export interface RailwaySection {
+  section_id: string;
+  section_name: string;
+  from_station_code: string;
+  from_station_name: string;
+  to_station_code: string;
+  to_station_name: string;
+  distance_km: number;
+  cumulative_distance_km?: number;
+  line_type: 'Main Line' | 'Branch Line' | 'Suburban Corridor' | 'Chord Line' | 'Dedicated Freight';
+  tracks_count: number;
+  gauge: string;
+  electrification_status: '25 kV AC Electrified' | 'Non-Electrified' | 'Under Electrification';
+  speed_restriction_kmh: number;
+  zone: string;
+  division: string;
+}
+
+export interface StationPlatformDetail {
+  platform_number: string;
+  platform_type: 'Island Platform' | 'Side Platform' | 'Terminal Bay Platform' | string;
+  length_meters: number;
+  scheduled_trains_count: number;
+  electrification_status: string;
+  track_gauge: string;
+  line_identifier?: string;
+  is_verified: boolean;
+  live_announced?: boolean;
+}
+
+export interface RailwayOperationalEvent {
+  event_id: string;
+  event_type: 'TRAIN_CROSSING' | 'TRAIN_OVERTAKE' | 'JUNCTION_MEET' | 'DIRECTION_REVERSAL' | 'LOOP_LINE_PRECEDENCE';
+  station_code: string;
+  station_name: string;
+  scheduled_time: string;
+  train_1_number: string;
+  train_1_name: string;
+  train_1_direction: string;
+  train_2_number: string;
+  train_2_name: string;
+  train_2_direction: string;
+  track_line: string;
+  is_verified: boolean;
+  verification_source: string;
+  notes: string;
+}
+
+export interface TrainsBetweenStationsResult {
+  train: Train;
+  source_stop: {
+    sequence: number;
+    station_code: string;
+    station_name: string;
+    scheduled_departure: string;
+    platform_number?: string;
+    distance_from_source_km: number;
+  };
+  destination_stop: {
+    sequence: number;
+    station_code: string;
+    station_name: string;
+    scheduled_arrival: string;
+    platform_number?: string;
+    distance_from_source_km: number;
+  };
+  duration_minutes: number;
+  duration_formatted: string;
+  distance_km: number;
+  intermediate_stops_count: number;
+  intermediate_stops: string[];
+  is_stopping: boolean;
+  running_days: string;
+  operating_frequency: string;
+  train_category: string;
+}
+
+export interface DatasetMetrics {
+  total_trains_imported: number;
+  total_stations_imported: number;
+  total_route_stops_imported: number;
+  total_railway_sections_imported: number;
+  total_platforms_verified: number;
+  total_special_trains_imported: number;
+  missing_information_count: number;
+  duplicate_records_count: number;
+  last_successful_update: string;
+  dataset_version: string;
+  data_provider_attribution: string;
+}
